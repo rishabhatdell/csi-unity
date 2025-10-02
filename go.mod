@@ -1,17 +1,17 @@
-module github.com/dell/csi-unity
+module eos2git.cec.lab.emc.com/CSM/csi-unity
 
 go 1.25
 
 require (
 	bou.ke/monkey v1.0.2
+	eos2git.cec.lab.emc.com/CSM/dell-csi-extensions/podmon v1.9.1-0.20250930070920-a5efa6761ce1
+	eos2git.cec.lab.emc.com/CSM/gobrick v1.15.1-0.20250930141249-5f8f9884d9a5
+	eos2git.cec.lab.emc.com/CSM/gocsi v1.15.1-0.20250930113136-950340479c4e
+	eos2git.cec.lab.emc.com/CSM/gofsutil v1.20.1-0.20250930113120-64ce760f715a
+	eos2git.cec.lab.emc.com/CSM/goiscsi v1.13.1-0.20250930120627-3a8e7881b094
+	eos2git.cec.lab.emc.com/CSM/gounity v1.22.1-0.20250930120712-b175d5103321
 	github.com/container-storage-interface/spec v1.6.0
 	github.com/cucumber/godog v0.15.0
-	github.com/dell/dell-csi-extensions/podmon v1.9.0
-	github.com/dell/gobrick v1.15.0
-	github.com/dell/gocsi v1.15.0
-	github.com/dell/gofsutil v1.20.0
-	github.com/dell/goiscsi v1.13.0
-	github.com/dell/gounity v1.22.0
 	github.com/fsnotify/fsnotify v1.9.0
 	github.com/kubernetes-csi/csi-lib-utils v0.7.0
 	github.com/sirupsen/logrus v1.9.3
@@ -27,13 +27,13 @@ require (
 )
 
 require (
+	eos2git.cec.lab.emc.com/CSM/gonvme v1.12.1-0.20250930113337-dba8e8681f6b // indirect
 	github.com/akutz/gosync v0.1.0 // indirect
 	github.com/coreos/go-semver v0.3.1 // indirect
 	github.com/coreos/go-systemd/v22 v22.5.0 // indirect
 	github.com/cucumber/gherkin/go/v26 v26.2.0 // indirect
 	github.com/cucumber/messages/go/v21 v21.0.1 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
-	github.com/dell/gonvme v1.12.0 // indirect
 	github.com/evanphx/json-patch v4.9.0+incompatible // indirect
 	github.com/go-logr/logr v1.4.3 // indirect
 	github.com/go-viper/mapstructure/v2 v2.4.0 // indirect

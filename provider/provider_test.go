@@ -17,8 +17,8 @@ package provider
 import (
 	"testing"
 
-	"github.com/dell/csi-unity/service"
-	"github.com/dell/gocsi"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service"
+	"eos2git.cec.lab.emc.com/CSM/gocsi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

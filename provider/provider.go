@@ -15,8 +15,8 @@
 package provider
 
 import (
-	"github.com/dell/csi-unity/service"
-	"github.com/dell/gocsi"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service"
+	"eos2git.cec.lab.emc.com/CSM/gocsi"
 )
 
 // New returns a new CSI Storage Plug-in Provider.

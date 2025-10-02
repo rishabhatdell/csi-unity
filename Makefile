@@ -26,12 +26,12 @@ go-build: clean
 	go build .
 
 UNIT_TESTED_PACKAGES := \
-	github.com/dell/csi-unity \
-	github.com/dell/csi-unity/k8sutils \
-	github.com/dell/csi-unity/provider \
-	github.com/dell/csi-unity/service \
-	github.com/dell/csi-unity/service/csiutils \
-	github.com/dell/csi-unity/service/logging
+	eos2git.cec.lab.emc.com/CSM/csi-unity \
+	eos2git.cec.lab.emc.com/CSM/csi-unity/k8sutils \
+	eos2git.cec.lab.emc.com/CSM/csi-unity/provider \
+	eos2git.cec.lab.emc.com/CSM/csi-unity/service \
+	eos2git.cec.lab.emc.com/CSM/csi-unity/service/csiutils \
+	eos2git.cec.lab.emc.com/CSM/csi-unity/service/logging
 
 unit-test:
 	go clean -cache

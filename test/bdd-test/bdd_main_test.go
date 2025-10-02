@@ -25,12 +25,12 @@ import (
 
 	"gopkg.in/yaml.v2"
 
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/provider"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service"
+	csiutils "eos2git.cec.lab.emc.com/CSM/gocsi/utils/csi"
 	"github.com/container-storage-interface/spec/lib/go/csi"
 	"github.com/cucumber/godog"
 	"github.com/cucumber/godog/colors"
-	"github.com/dell/csi-unity/provider"
-	"github.com/dell/csi-unity/service"
-	csiutils "github.com/dell/gocsi/utils/csi"
 	"google.golang.org/grpc"
 )
 

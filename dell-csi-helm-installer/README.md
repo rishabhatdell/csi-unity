@@ -17,11 +17,11 @@
 
 This directory provides scripts to install, upgrade, uninstall the CSI drivers, and to verify the Kubernetes environment.
 These same scripts are present in all Dell Container Storage Interface ([CSI](https://github.com/container-storage-interface/spec)) drivers. This includes the drivers for:
-* [PowerFlex](https://github.com/dell/csi-vxflexos)
-* [PowerMax](https://github.com/dell/csi-powermax)
-* [PowerScale](https://github.com/dell/csi-powerscale)
-* [PowerStore](https://github.com/dell/csi-powerstore)
-* [Unity XT](https://github.com/dell/csi-unity)
+* [PowerFlex](https://eos2git.cec.lab.emc.com/CSM/csi-vxflexos)
+* [PowerMax](https://eos2git.cec.lab.emc.com/CSM/csi-powermax)
+* [PowerScale](https://eos2git.cec.lab.emc.com/CSM/csi-powerscale)
+* [PowerStore](https://eos2git.cec.lab.emc.com/CSM/csi-powerstore)
+* [Unity XT](https://eos2git.cec.lab.emc.com/CSM/csi-unity)
 
 NOTE: This documentation uses the Unity XT driver as an example. If working with a different driver, substitute the name as appropriate.
 
@@ -49,7 +49,7 @@ This project provides the following capabilitites, each one is discussed in deta
 
 
 Most of these usages require the creation/specification of a values file. These files specify configuration settings that are passed into the driver and configure it for use. To create one of these files, the following steps should be followed:
-1. Download a template file for the driver to a new location, naming this new file is at the users discretion. The template files are always found at `https://github.com/dell/helm-charts/raw/csi-unity-2.15.0/charts/csi-unity/values.yaml`
+1. Download a template file for the driver to a new location, naming this new file is at the users discretion. The template files are always found at `https://eos2git.cec.lab.emc.com/CSM/helm-charts/raw/csi-unity-2.15.0/charts/csi-unity/values.yaml`
 2. Edit the file such that it contains the proper configuration settings for the specific environment. These files are yaml formatted so maintaining the file structure is important.
 
 For example, to create a values file for the Unity XT driver the following steps can be executed
@@ -58,7 +58,7 @@ For example, to create a values file for the Unity XT driver the following steps
 cd dell-csi-helm-installer
 
 # download the template file
-wget -O my-unity-settings.yaml https://github.com/dell/helm-charts/raw/csi-unity-2.15.0/charts/csi-unity/values.yaml
+wget -O my-unity-settings.yaml https://eos2git.cec.lab.emc.com/CSM/helm-charts/raw/csi-unity-2.15.0/charts/csi-unity/values.yaml
 
 # edit the newly created values file
 vi my-unity-settings.yaml

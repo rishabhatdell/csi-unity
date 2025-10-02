@@ -25,9 +25,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dell/dell-csi-extensions/podmon"
-	"github.com/dell/gounity"
-	types "github.com/dell/gounity/apitypes"
+	"eos2git.cec.lab.emc.com/CSM/dell-csi-extensions/podmon"
+	"eos2git.cec.lab.emc.com/CSM/gounity"
+	types "eos2git.cec.lab.emc.com/CSM/gounity/apitypes"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

@@ -21,11 +21,11 @@ RUN mkdir -p /go/src
 COPY ./ /go/src/csi-unity
 
 WORKDIR /go/src/csi-unity
-RUN mkdir -p bin
-RUN go generate
-RUN GOOS=linux CGO_ENABLED=0 GOARCH=amd64 go build -ldflags '-extldflags "-static"' -o bin/csi-unity
-# Print the version
-RUN go run core/semver/semver.go -f mk
+RUN mkdir -p bin && \
+    go generate && \
+    GOOS=linux CGO_ENABLED=0 GOARCH=amd64 go build -ldflags '-extldflags "-static"' -o bin/csi-unity && \
+    # Print the version
+    go run core/semver/semver.go -f mk
 
 
 # Dockerfile to build Unity CSI Driver

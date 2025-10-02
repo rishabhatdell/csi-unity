@@ -22,12 +22,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dell/gocsi"
+	"eos2git.cec.lab.emc.com/CSM/gocsi"
 	"k8s.io/client-go/kubernetes"
 
-	"github.com/dell/csi-unity/k8sutils"
-	"github.com/dell/csi-unity/provider"
-	"github.com/dell/csi-unity/service"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/k8sutils"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/provider"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service"
 )
 
 type leaderElection interface {

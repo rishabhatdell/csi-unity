@@ -25,7 +25,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dell/csi-unity/service/logging"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service/logging"
 	"github.com/sirupsen/logrus"
 )
 

@@ -25,11 +25,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dell/csi-unity/service/csiutils"
-	"github.com/dell/csi-unity/service/logging"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service/csiutils"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service/logging"
 
+	"eos2git.cec.lab.emc.com/CSM/gofsutil"
 	"github.com/container-storage-interface/spec/lib/go/csi"
-	"github.com/dell/gofsutil"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )

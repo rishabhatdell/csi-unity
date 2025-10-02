@@ -18,14 +18,14 @@
 The `csi-offline-bundle.sh` script can be used to create a package for the offline installation of Dell CSI storage providers for deployment via Helm. 
 
 This includes the following drivers:
-* [PowerFlex](https://github.com/dell/csi-vxflexos)
-* [PowerMax](https://github.com/dell/csi-powermax)
-* [PowerScale](https://github.com/dell/csi-powerscale)
-* [PowerStore](https://github.com/dell/csi-powerstore)
-* [Unity](https://github.com/dell/csi-unity)
+* [PowerFlex](https://eos2git.cec.lab.emc.com/CSM/csi-vxflexos)
+* [PowerMax](https://eos2git.cec.lab.emc.com/CSM/csi-powermax)
+* [PowerScale](https://eos2git.cec.lab.emc.com/CSM/csi-powerscale)
+* [PowerStore](https://eos2git.cec.lab.emc.com/CSM/csi-powerstore)
+* [Unity](https://eos2git.cec.lab.emc.com/CSM/csi-unity)
 
 The `csm-offline-bundle.sh` script can be used to create a package for the offline installation of Dell CSI storage providers for deployment via the CSM Operator.
-* [Dell CSM Operator](https://github.com/dell/csm-operator)
+* [Dell CSM Operator](https://eos2git.cec.lab.emc.com/CSM/csm-operator)
 
 ## Dependencies
 
@@ -73,7 +73,7 @@ The resulting offline bundle file can be copied to another machine, if necessary
 
 For example, here is the output of a request to build an offline bundle for the Dell CSM Operator:
 ```
-[user@anothersystem /home/user]# git clone https://github.com/dell/csm-operator.git
+[user@anothersystem /home/user]# git clone https://eos2git.cec.lab.emc.com/CSM/csm-operator.git
 
 ```
 ```

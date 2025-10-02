@@ -28,22 +28,22 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dell/dell-csi-extensions/podmon"
+	"eos2git.cec.lab.emc.com/CSM/dell-csi-extensions/podmon"
 	"google.golang.org/grpc"
 	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
+	constants "eos2git.cec.lab.emc.com/CSM/csi-unity/common"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/core"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/k8sutils"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service/csiutils"
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/service/logging"
+	"eos2git.cec.lab.emc.com/CSM/gobrick"
+	"eos2git.cec.lab.emc.com/CSM/gocsi"
+	csictx "eos2git.cec.lab.emc.com/CSM/gocsi/context"
+	"eos2git.cec.lab.emc.com/CSM/goiscsi"
+	"eos2git.cec.lab.emc.com/CSM/gounity"
+	"eos2git.cec.lab.emc.com/CSM/gounity/gounityutil"
 	"github.com/container-storage-interface/spec/lib/go/csi"
-	constants "github.com/dell/csi-unity/common"
-	"github.com/dell/csi-unity/core"
-	"github.com/dell/csi-unity/k8sutils"
-	"github.com/dell/csi-unity/service/csiutils"
-	"github.com/dell/csi-unity/service/logging"
-	"github.com/dell/gobrick"
-	"github.com/dell/gocsi"
-	csictx "github.com/dell/gocsi/context"
-	"github.com/dell/goiscsi"
-	"github.com/dell/gounity"
-	"github.com/dell/gounity/gounityutil"
 	"github.com/fsnotify/fsnotify"
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/viper"
@@ -80,7 +80,7 @@ var runid int64
 
 // Manifest is the SP's manifest.
 var Manifest = map[string]string{
-	"url":    "http://github.com/dell/csi-unity",
+	"url":    "http://eos2git.cec.lab.emc.com/CSM/csi-unity",
 	"semver": core.SemVer,
 	"commit": core.CommitSha32,
 	"formed": core.CommitTime.Format(time.RFC1123),
@@ -331,7 +331,7 @@ func (s *service) getStorageArrayLength() (length int) {
 		length++
 		return true
 	})
-	return
+	return length
 }
 
 // Get storage array list from sync Map
@@ -901,7 +901,7 @@ func (s *service) validateAndGetResourceDetails(ctx context.Context, resourceCon
 	if err != nil {
 		return "", "", "", nil, err
 	}
-	return
+	return resourceID, protocol, arrayID, unity, err
 }
 
 func (s *service) GetNodeLabels(ctx context.Context) (map[string]string, error) {

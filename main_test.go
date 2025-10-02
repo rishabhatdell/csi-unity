@@ -24,7 +24,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dell/gocsi"
+	"eos2git.cec.lab.emc.com/CSM/gocsi"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

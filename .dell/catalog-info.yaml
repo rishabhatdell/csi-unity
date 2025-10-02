@@ -1,0 +1,57 @@
+---
+#
+# ========================================================================================
+# Refer to https://isgdev.lab.dell.com/docs/default/component/nexus/Onboarding/guide/
+# for information on updating this file
+# ========================================================================================
+#
+# nonk8s
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: csi-unity
+  description: csi-unity
+  tags:
+    - go
+    - csm
+  annotations:
+    github.com/project-slug: CSM/csi-unity
+    jira/project-key: DDRP
+    jira.com/project-key: DDRP
+    sonarqube.org/project-key: CSM::csi-unity
+    backstage.io/techdocs-ref: dir:../.
+    jenkins.io/job-full-name: osj-csm-01-prd.cec.lab.emc.com:csi-unity
+    jfrog-artifactory/image-name: alpine/socat
+    # jira.com/filter-ids: <add your jira filter-ids> Eg: '67890,12345'
+    # argocd/app-name: <add your argocd application name> Eg: 'csi-unity'
+    # blackduck/project: <add your blackduck project name in format project-name/version-name>
+    #   Eg: 'techops_TechOps-dell-software-studio-staging/full_scan_staging_9e897d8_20240813'
+    # backstage.io/kubernetes-label-selector: <add your kubernetes label> Eg: 'name=dell-software-studio'
+  links:
+    - url: "https://jira.cec.lab.emc.com/secure/CreateIssue.jspa?pid=12345&issuetype=10202"
+      title: "Create Jira Issue"
+      icon: "alert"
+    - url: "https://devspaces.cec.delllabs.net/#https://eos2git.cec.lab.emc.com/CSM/csi-unity"
+      title: "Web Based Developer environment"
+      icon: "web"
+    - url: "https://dell.service-now.com/esc?id=sc_cat_item&sys_id=c60d869adbfbc38095a7f1fcbf96199f"
+      title: "Contact Technical Support"
+      icon: "help"
+spec:
+  type: service
+  owner: group:default/csi-unity-team
+  lifecycle: experimental
+  visibility: all
+  # dependsOn:
+  #  - component:<add the name of the component on which your component is dependent on>
+  #    Eg: 'csi-unity-manifest'
+  #  - resource:<add the name of the resource on which your component is dependent on>
+  #    Eg: 'csi-unity-resource'
+  providesApis:
+    - api:default/csi-unity-grpcapi-1
+    - api:default/csi-unity-grpcapi-2
+    - api:default/csi-unity-grpcapi-3
+    - api:default/csi-unity-grpcapi-4
+    # subcomponentOf: <add the name of the component on which your component is a part> Eg: 'csi-unity-main'
+    # consumesApis:
+    #  - <add the name of the API consumed by your component> Eg: 'csi-unity-api2'

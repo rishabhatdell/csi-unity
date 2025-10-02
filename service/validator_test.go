@@ -20,8 +20,8 @@ import (
 	"testing"
 
 	"bou.ke/monkey"
+	types "eos2git.cec.lab.emc.com/CSM/gounity/apitypes"
 	"github.com/container-storage-interface/spec/lib/go/csi"
-	types "github.com/dell/gounity/apitypes"
 	"github.com/stretchr/testify/assert"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"

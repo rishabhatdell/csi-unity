@@ -17,8 +17,8 @@ package service
 import (
 	"strings"
 
+	"eos2git.cec.lab.emc.com/CSM/csi-unity/core"
 	"github.com/container-storage-interface/spec/lib/go/csi"
-	"github.com/dell/csi-unity/core"
 	"golang.org/x/net/context"
 )
 

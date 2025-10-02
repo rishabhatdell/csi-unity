@@ -18,7 +18,7 @@
 source ../../env.sh
 mkdir $(dirname "${CSI_ENDPOINT}") || rm -f ${CSI_ENDPOINT}
 echo $SDC_GUID
-go test -v -coverprofile=c.out -timeout 60m -coverpkg=github.com/dell/csi-unity/service *test.go &
-# go test -v --godog.tags=wip -coverprofile=c.out -timeout 60m -coverpkg=github.com/dell/csi-unity/service *test.go &
+go test -v -coverprofile=c.out -timeout 60m -coverpkg=eos2git.cec.lab.emc.com/CSM/csi-unity/service *test.go &
+# go test -v --godog.tags=wip -coverprofile=c.out -timeout 60m -coverpkg=eos2git.cec.lab.emc.com/CSM/csi-unity/service *test.go &
 wait 
 go tool cover -html=c.out

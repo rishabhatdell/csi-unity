@@ -30,27 +30,27 @@ We deeply appreciate the contributions of the open source community and remain c
 For questions or access requests, please contact the maintainers via [Dell Support](https://www.dell.com/support/kbdoc/en-in/000188046/container-storage-interface-csi-drivers-and-container-storage-modules-csm-how-to-get-support).
 # CSI Driver for Dell Unity XT
 
-[![Go Report Card](https://goreportcard.com/badge/github.com/dell/csi-unity?style=flat-square)](https://goreportcard.com/report/github.com/dell/csi-unity)
-[![License](https://img.shields.io/github/license/dell/csi-unity?style=flat-square&color=blue&label=License)](https://github.com/dell/csi-unity/blob/main/LICENSE)
+[![Go Report Card](https://goreportcard.com/badge/eos2git.cec.lab.emc.com/CSM/csi-unity?style=flat-square)](https://goreportcard.com/report/eos2git.cec.lab.emc.com/CSM/csi-unity)
+[![License](https://img.shields.io/github/license/dell/csi-unity?style=flat-square&color=blue&label=License)](https://eos2git.cec.lab.emc.com/CSM/csi-unity/blob/main/LICENSE)
 [![Docker](https://img.shields.io/docker/pulls/dellemc/csi-unity.svg?logo=docker&style=flat-square&label=Pulls)](https://hub.docker.com/r/dellemc/csi-unity)
-[![Last Release](https://img.shields.io/github/v/release/dell/csi-unity?label=Latest&style=flat-square&logo=go)](https://github.com/dell/csi-unity/releases)
+[![Last Release](https://img.shields.io/github/v/release/dell/csi-unity?label=Latest&style=flat-square&logo=go)](https://eos2git.cec.lab.emc.com/CSM/csi-unity/releases)
 
 **Repository for CSI Driver for Dell Unity XT**
 
 ## Description
-CSI Driver for Unity XT is part of the [CSM (Container Storage Modules)](https://github.com/dell/csm) open-source suite of Kubernetes storage enablers for Dell products. CSI Driver for Unity XT is a Container Storage Interface (CSI) driver that provides support for provisioning persistent storage using Dell Unity XT storage array. 
+CSI Driver for Unity XT is part of the [CSM (Container Storage Modules)](https://eos2git.cec.lab.emc.com/CSM/csm) open-source suite of Kubernetes storage enablers for Dell products. CSI Driver for Unity XT is a Container Storage Interface (CSI) driver that provides support for provisioning persistent storage using Dell Unity XT storage array. 
 
 This project may be compiled as a stand-alone binary using Golang that, when run, provides a valid CSI endpoint. It also can be used as a precompiled container image.
 
 ## Table of Contents
 
-* [Code of Conduct](https://github.com/dell/csm/blob/main/docs/CODE_OF_CONDUCT.md)
-* [Maintainer Guide](https://github.com/dell/csm/blob/main/docs/MAINTAINER_GUIDE.md)
-* [Committer Guide](https://github.com/dell/csm/blob/main/docs/COMMITTER_GUIDE.md)
-* [Contributing Guide](https://github.com/dell/csm/blob/main/docs/CONTRIBUTING.md)
-* [List of Adopters](https://github.com/dell/csm/blob/main/docs/ADOPTERS.md)
+* [Code of Conduct](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/CODE_OF_CONDUCT.md)
+* [Maintainer Guide](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/MAINTAINER_GUIDE.md)
+* [Committer Guide](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/COMMITTER_GUIDE.md)
+* [Contributing Guide](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/CONTRIBUTING.md)
+* [List of Adopters](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/ADOPTERS.md)
 * [Support](#support)
-* [Security](https://github.com/dell/csm/blob/main/docs/SECURITY.md)
+* [Security](https://eos2git.cec.lab.emc.com/CSM/csm/blob/main/docs/SECURITY.md)
 * [Building](#building)
 * [Runtime Dependecies](#runtime-dependencies)
 * [Documentation](#documentation)
