@@ -1,7 +1,7 @@
 NAME:=csi-unity
 
 .PHONY: all
-all: go-build
+all: build
 
 ifneq (on,$(GO111MODULE))
 export GO111MODULE := on
@@ -14,17 +14,6 @@ ifeq ($(IMAGETAG),)
 export IMAGETAG="$(DEFAULT_IMAGE_TAG)"
 endif
 
-.PHONY: go-vendor
-go-vendor:
-	go mod vendor
-
-.PHONY: go-build
-go-build: clean
-	git config core.hooksPath hooks
-	rm -f core/core_generated.go
-	cd core && go generate
-	go build .
-
 UNIT_TESTED_PACKAGES := \
 	eos2git.cec.lab.emc.com/CSM/csi-unity \
 	eos2git.cec.lab.emc.com/CSM/csi-unity/k8sutils \
@@ -32,6 +21,12 @@ UNIT_TESTED_PACKAGES := \
 	eos2git.cec.lab.emc.com/CSM/csi-unity/service \
 	eos2git.cec.lab.emc.com/CSM/csi-unity/service/csiutils \
 	eos2git.cec.lab.emc.com/CSM/csi-unity/service/logging
+
+build:
+	git config core.hooksPath hooks
+	rm -f core/core_generated.go
+	cd core && go generate
+	go build -mod=vendor .
 
 unit-test:
 	go clean -cache
@@ -48,67 +43,34 @@ integration-test:
 bdd-test:
 	( cd test/bdd-test; sh run.sh )
 
-.PHONY: download-csm-common
-download-csm-common:
-	curl -O -L https://raw.githubusercontent.com/dell/csm/main/config/csm-common.mk
+vendor:
+	GOPRIVATE=eos2git.cec.lab.emc.com go mod vendor
 
-#
-# Docker-related tasks
-#
-# Generates the docker container (but does not push)
-podman-build: download-csm-common go-build
+podman-build: download-csm-common vendor
 	$(eval include csm-common.mk)
 	podman build --pull -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) . --format=docker
 
-podman-build-no-cache: download-csm-common go-build
+podman-build-no-cache: download-csm-common vendor
 	$(eval include csm-common.mk)
 	podman build --pull --no-cache -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) . --format=docker
 
 podman-push:
 	podman push $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG)
 
-#
-# Docker-related tasks
-#
-# Generates the docker container (but does not push)
-docker-build: download-csm-common
-	make -f docker.mk docker-build
-
-docker-push:
-	make -f docker.mk docker-push
-
-version:
-	go generate
-	go run core/semver/semver.go -f mk >semver.mk
-	make -f docker.mk version
-
 .PHONY: clean
 clean:
-	rm -f core/core_generated.go
+	rm -rf core/core_generated.go vendor csm-temp-repo csm-common.mk
 	go clean
 
-#
-# Tests-related tasks
+.PHONY: download-csm-common
+download-csm-common:
+	git clone --depth 1 git@eos2git.cec.lab.emc.com:CSM/csm.git csm-temp-repo
+	cp csm-temp-repo/config/csm-common.mk .
+	rm -rf csm-temp-repo
+
 .PHONY: integ-test
-integ-test: go-build
+integ-test: build
 	go test -v ./test/...
 
 check:
 	sh scripts/check.sh
-
-.PHONY: actions action-help
-actions: ## Run all GitHub Action checks that run on a pull request creation
-	@echo "Running all GitHub Action checks for pull request events..."
-	@act -l | grep -v ^Stage | grep pull_request | grep -v image_security_scan | awk '{print $$2}' | while read WF; do \
-		echo "Running workflow: $${WF}"; \
-		act pull_request --no-cache-server --platform ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --job "$${WF}"; \
-	done
-
-action-help: ## Echo instructions to run one specific workflow locally
-	@echo "GitHub Workflows can be run locally with the following command:"
-	@echo "act pull_request --no-cache-server --platform ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest --job <jobid>"
-	@echo ""
-	@echo "Where '<jobid>' is a Job ID returned by the command:"
-	@echo "act -l"
-	@echo ""
-	@echo "NOTE: if act is not installed, it can be downloaded from https://github.com/nektos/act"
