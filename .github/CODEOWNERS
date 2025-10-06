@@ -2,23 +2,12 @@
 #
 # Documentation for this file can be found at:
 # https://help.github.com/en/articles/about-code-owners
+
 # These are the default owners for the code and will
 # be requested for review when someone opens a pull request.
-# Order is alphabetical for easier maintenance.
+# order is alphabetical for easier maintenance.
 #
-# Aaron Tye (atye)
-# Aly Nathoo (anathoodell)
-# Christian Coffield (ChristianAtDell)
-# Keerthi Bandapati (bandak2)
-# Deepak Ghivari (Deepak-Ghivari)
-# Evgeny Uglov (EvgenyUglov)
-# Fernando Alfaro Campos (falfaroc)
-# Francis Nijay (francis-nijay)
-# Karthik K (karthikk92)
-# Spandita Panigrahi (panigs7)
-# Rajendra Indukuri (rajendraindukuri)
-# Santhosh Lakshmanan (santhoshatdell)
-# Shayna Finocchiaro (shaynafinocchiaro)
+# CSM/CSM-Codeowners-Drivers
 
 # for all files:
-* @atye @ChristianAtDell @bandak2 @Deepak-Ghivari @EvgenyUglov @falfaroc @francis-nijay @karthikk92 @panigs7 @rajendraindukuri @santhoshatdell @shaynafinocchiaro @anathoodell
+* @CSM/CSM-Codeowners-Drivers
