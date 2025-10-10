@@ -8,7 +8,7 @@ name: Create Tag and Release
 
 # Invocable as a reusable workflow
 # Can be manually triggered
-on:
+on:  # yamllint disable-line rule:truthy
   workflow_call:
   workflow_dispatch:
     inputs:
@@ -23,7 +23,9 @@ on:
           - patch
           - version
       version:
-        description: "Specific semver version to release. Only used when 'version' is the selected option. Example: v2.1.x."
+        description: |-
+          Specific semver version to release.
+          Only used when 'version' is the selected option. Example: v2.1.x.
         required: false
         type: string
   repository_dispatch:

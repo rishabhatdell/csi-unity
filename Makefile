@@ -46,6 +46,10 @@ bdd-test:
 vendor:
 	GOPRIVATE=eos2git.cec.lab.emc.com go mod vendor
 
+docker-build: download-csm-common vendor
+	$(eval include csm-common.mk)
+	docker build --pull -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) .
+
 podman-build: download-csm-common vendor
 	$(eval include csm-common.mk)
 	podman build --pull -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) . --format=docker

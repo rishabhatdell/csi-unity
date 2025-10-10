@@ -940,9 +940,10 @@ func TestNodeUnpublishVolume(t *testing.T) {
 		testConf.service.opts.EnvEphemeralStagingTargetPath = t.TempDir()
 		volID := "csivol-8cd275903e-iSCSI-testarrayid-sv_250440"
 		tmpFile := filepath.Join(testConf.service.opts.EnvEphemeralStagingTargetPath+volID, "id")
-		err := os.MkdirAll(filepath.Dir(tmpFile), 0o600)
+		err := os.MkdirAll(filepath.Dir(tmpFile), 0o750)
 		assert.NoError(t, err)
-		err = os.WriteFile(tmpFile, []byte("real-vol-id"), 0o600)
+		// #nosec G306 -- permission 0750 is required for write operation.
+		err = os.WriteFile(tmpFile, []byte("real-vol-id"), 0o750)
 		assert.NoError(t, err)
 		defer os.RemoveAll(filepath.Dir(tmpFile))
 
