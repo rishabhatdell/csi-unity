@@ -154,6 +154,7 @@ type iSCSIConnector interface {
 type fcConnector interface {
 	ConnectVolume(ctx context.Context, info gobrick.FCVolumeInfo) (gobrick.Device, error)
 	DisconnectVolumeByDeviceName(ctx context.Context, name string) error
+	DisconnectVolumeByWWN(ctx context.Context, wwn string) error
 	GetInitiatorPorts(ctx context.Context) ([]string, error)
 }
 

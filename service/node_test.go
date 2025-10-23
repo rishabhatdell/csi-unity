@@ -75,6 +75,11 @@ func (m *MockFCConnector) DisconnectVolumeByDeviceName(ctx context.Context, devi
 	return args.Error(0)
 }
 
+func (m *MockFCConnector) DisconnectVolumeByWWN(ctx context.Context, wwn string) error {
+	args := m.Called(ctx, wwn)
+	return args.Error(0)
+}
+
 func TestConnectFCDevice(t *testing.T) {
 	ctx := context.Background()
 	lun := 1
@@ -1411,7 +1416,9 @@ func TestNodeUnstageVolume(t *testing.T) {
 		StagingTargetPath: "/path/to/stage",
 	}
 	testConf.service.arrays.Store(arrayID, &StorageArrayConfig{ArrayID: arrayID, UnityClient: mockUnity, SkipCertificateValidation: &boolTrue, IsDefault: &boolTrue})
-
+	mockFcConnector := new(MockFCConnector)
+	testConf.service.fcConnector = mockFcConnector
+	mockFcConnector.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err := testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 
@@ -1422,6 +1429,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	}
 	testConf.service.opts.AutoProbe = true
 	mockUnity.On("BasicSystemInfo", mock.Anything, mock.Anything).Return(nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 
@@ -1469,6 +1477,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("BasicSystemInfo", mock.Anything, mock.Anything).Return(nil)
 	mockUnity.On("FindNFSShareByID", mock.Anything, "nfs-id").Return(&nfsShare, nil)
 	mockUnity.On("FindNASServerByID", mock.Anything, mock.Anything).Return(&nasServer, nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 
@@ -1493,6 +1502,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("BasicSystemInfo", mock.Anything, mock.Anything).Return(nil)
 	mockUnity.On("FindNFSShareByID", mock.Anything, "").Return(&nfsShare, nil)
 	mockUnity.On("FindNASServerByID", mock.Anything, mock.Anything).Return(&nasServer, nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 	// test-case: export path is not empty
@@ -1523,6 +1533,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("BasicSystemInfo", mock.Anything, mock.Anything).Return(nil)
 	mockUnity.On("FindNFSShareByID", mock.Anything, "nfs-id").Return(&nfsShare, nil)
 	mockUnity.On("FindNASServerByID", mock.Anything, "").Return(&nasServer, nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.NoError(t, err)
 
@@ -1546,6 +1557,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("FindNFSShareByID", mock.Anything, "nfs-id").Return(&nfsShare, nil)
 	mockUnity.On("FindNASServerByID", mock.Anything, "").Return(&nasServer, nil)
 	mockUnity.On("FindHostByName", mock.Anything, "test-node").Return(&h, errors.New("error")).Once()
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 
@@ -1569,6 +1581,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("FindHostByName", mock.Anything, "test-node").Return(&h, nil).Once()
 	mockUnity.On("FindHostByName", mock.Anything, "long-test-node").Return(&h, nil).Once()
 	mockUnity.On("FindVolumeByID", mock.Anything, "1234").Return(&volume, gounity.ErrorVolumeNotFound)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.NoError(t, err)
 
@@ -1581,6 +1594,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("FindHostByName", mock.Anything, "test-node").Return(&h, nil).Once()
 	mockUnity.On("FindHostByName", mock.Anything, "long-test-node").Return(&h, nil).Once()
 	mockUnity.On("FindVolumeByID", mock.Anything, "1234").Return(&volume, gounity.ErrorFilesystemNotFound)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 
@@ -1593,6 +1607,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	mockUnity.On("FindHostByName", mock.Anything, "test-node").Return(&h, nil).Once()
 	mockUnity.On("FindHostByName", mock.Anything, "long-test-node").Return(&h, nil).Once()
 	mockUnity.On("FindVolumeByID", mock.Anything, "1234").Return(&volume, nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.NoError(t, err)
 
@@ -1603,6 +1618,7 @@ func TestNodeUnstageVolume(t *testing.T) {
 	}
 	mockUnity.ExpectedCalls = nil
 	mockUnity.On("BasicSystemInfo", mock.Anything, mock.Anything).Return(nil)
+	mockUnity.On("DisconnectVolumeByWWN", mock.Anything, mock.Anything).Return(nil)
 	_, err = testConf.service.NodeUnstageVolume(ctx, req)
 	assert.Error(t, err)
 }
