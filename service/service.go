@@ -1,5 +1,5 @@
 /*
- Copyright © 2019-2025 Dell Inc. or its subsidiaries. All Rights Reserved.
+ Copyright © 2019-2026 Dell Inc. or its subsidiaries. All Rights Reserved.
 
  Licensed under the Apache License, Version 2.0 (the "License");
  you may not use this file except in compliance with the License.
@@ -78,11 +78,12 @@ var DriverSecret string
 // To maintain runid for Non debug mode. Note: CSI will not generate runid if CSI_DEBUG=false
 var runid int64
 
+// Update when the manifest version changes.
+var ManifestSemver string
+
 // Manifest is the SP's manifest.
 var Manifest = map[string]string{
-	"url":    "http://eos2git.cec.lab.emc.com/CSM/csi-unity",
-	"semver": core.SemVer,
-	"commit": core.CommitSha32,
+	"semver": ManifestSemver,
 	"formed": core.CommitTime.Format(time.RFC1123),
 }
 

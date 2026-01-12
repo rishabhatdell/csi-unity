@@ -1,18 +1,17 @@
-NAME:=csi-unity
+# Copyright © 2026 Dell Inc. or its subsidiaries. All Rights Reserved.
+#
+# Dell Technologies, Dell and other trademarks are trademarks of Dell Inc.
+# or its subsidiaries. Other trademarks may be trademarks of their respective 
+# owners.
+
+include images.mk
 
 .PHONY: all
 all: build
 
-ifneq (on,$(GO111MODULE))
-export GO111MODULE := on
-endif
-
-IMAGE_NAME=csi-unity
-IMAGE_REGISTRY=dellemc
-DEFAULT_IMAGE_TAG=$(shell date +%Y%m%d%H%M%S)
-ifeq ($(IMAGETAG),)
-export IMAGETAG="$(DEFAULT_IMAGE_TAG)"
-endif
+# This will be overridden during image build.
+IMAGE_VERSION ?= 0.0.0
+LDFLAGS = "-X main.ManifestSemver=$(IMAGE_VERSION)"
 
 UNIT_TESTED_PACKAGES := \
 	eos2git.cec.lab.emc.com/CSM/csi-unity \
@@ -24,9 +23,8 @@ UNIT_TESTED_PACKAGES := \
 
 build:
 	git config core.hooksPath hooks
-	rm -f core/core_generated.go
 	cd core && go generate
-	go build -mod=vendor .
+	CGO_ENABLED=0 GOOS=linux GO111MODULE=on go build -ldflags $(LDFLAGS) -mod=vendor .
 
 unit-test:
 	go clean -cache
@@ -43,34 +41,10 @@ integration-test:
 bdd-test:
 	( cd test/bdd-test; sh run.sh )
 
-vendor:
-	GOPRIVATE=eos2git.cec.lab.emc.com go mod vendor
-
-docker-build: download-csm-common vendor
-	$(eval include csm-common.mk)
-	docker build --pull -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) .
-
-podman-build: download-csm-common vendor
-	$(eval include csm-common.mk)
-	podman build --pull -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) . --format=docker
-
-podman-build-no-cache: download-csm-common vendor
-	$(eval include csm-common.mk)
-	podman build --pull --no-cache -t $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG) --build-arg GOIMAGE=$(DEFAULT_GOIMAGE) --build-arg BASEIMAGE=$(CSM_BASEIMAGE) --build-arg GOPROXY=$(GOPROXY) . --format=docker
-
-podman-push:
-	podman push $(IMAGE_REGISTRY)/$(IMAGE_NAME):$(IMAGETAG)
-
 .PHONY: clean
 clean:
 	rm -rf core/core_generated.go vendor csm-temp-repo csm-common.mk
 	go clean
-
-.PHONY: download-csm-common
-download-csm-common:
-	git clone --depth 1 git@eos2git.cec.lab.emc.com:CSM/csm.git csm-temp-repo
-	cp csm-temp-repo/config/csm-common.mk .
-	rm -rf csm-temp-repo
 
 .PHONY: integ-test
 integ-test: build
