@@ -4,12 +4,12 @@ go 1.25.0
 
 require (
 	bou.ke/monkey v1.0.2
-	eos2git.cec.lab.emc.com/CSM/dell-csi-extensions/podmon v1.9.1-0.20251205204129-c36bdf4aea46
-	eos2git.cec.lab.emc.com/CSM/gobrick v1.15.1-0.20251205204100-f445b44b8487
-	eos2git.cec.lab.emc.com/CSM/gocsi v1.15.1-0.20251205204052-dc7b364c62fe
-	eos2git.cec.lab.emc.com/CSM/gofsutil v1.20.1-0.20251205204109-eb3443636c38
-	eos2git.cec.lab.emc.com/CSM/goiscsi v1.13.1-0.20251205204116-6a737f99ac27
-	eos2git.cec.lab.emc.com/CSM/gounity v1.22.1-0.20251205204523-6f938e84ab56
+	eos2git.cec.lab.emc.com/CSM/dell-csi-extensions/podmon v1.10.0
+	eos2git.cec.lab.emc.com/CSM/gobrick v1.16.0
+	eos2git.cec.lab.emc.com/CSM/gocsi v1.16.0
+	eos2git.cec.lab.emc.com/CSM/gofsutil v1.21.0
+	eos2git.cec.lab.emc.com/CSM/goiscsi v1.14.0
+	eos2git.cec.lab.emc.com/CSM/gounity v1.23.0
 	github.com/container-storage-interface/spec v1.6.0
 	github.com/cucumber/godog v0.15.0
 	github.com/fsnotify/fsnotify v1.9.0
@@ -17,8 +17,8 @@ require (
 	github.com/sirupsen/logrus v1.9.3
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.11.1
-	golang.org/x/net v0.47.0
-	google.golang.org/grpc v1.77.0
+	golang.org/x/net v0.48.0
+	google.golang.org/grpc v1.78.0
 	google.golang.org/protobuf v1.36.10
 	gopkg.in/yaml.v2 v2.4.0
 	gopkg.in/yaml.v3 v3.0.1
@@ -27,7 +27,7 @@ require (
 )
 
 require (
-	eos2git.cec.lab.emc.com/CSM/gonvme v1.12.1-0.20251205204123-557f9a52a14f // indirect
+	eos2git.cec.lab.emc.com/CSM/gonvme v1.13.0 // indirect
 	github.com/akutz/gosync v0.1.0 // indirect
 	github.com/coreos/go-semver v0.3.1 // indirect
 	github.com/coreos/go-systemd/v22 v22.6.0 // indirect
@@ -68,12 +68,12 @@ require (
 	go.uber.org/zap v1.27.1 // indirect
 	go.yaml.in/yaml/v2 v2.4.3 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/crypto v0.45.0 // indirect
+	golang.org/x/crypto v0.46.0 // indirect
 	golang.org/x/oauth2 v0.33.0 // indirect
-	golang.org/x/sync v0.18.0 // indirect
-	golang.org/x/sys v0.38.0 // indirect
-	golang.org/x/term v0.37.0 // indirect
-	golang.org/x/text v0.31.0 // indirect
+	golang.org/x/sync v0.19.0 // indirect
+	golang.org/x/sys v0.39.0 // indirect
+	golang.org/x/term v0.38.0 // indirect
+	golang.org/x/text v0.32.0 // indirect
 	golang.org/x/time v0.14.0 // indirect
 	google.golang.org/genproto/googleapis/api v0.0.0-20251202230838-ff82c1b0f217 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217 // indirect
